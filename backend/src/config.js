@@ -49,7 +49,9 @@ export const config = {
   rateLimitAuth: num("RATE_LIMIT_AUTH_PER_15MIN", 20),
   scoreConcurrency: num("SCORE_CONCURRENCY", 3),
   rateLimitScore: num("RATE_LIMIT_SCORE_PER_MIN", 5),
-  corsOrigins: (process.env.CORS_ORIGINS ?? "http://localhost:5173").split(","),
+  corsOrigins: (process.env.CORS_ORIGINS ?? "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/$/, "")),
 
   defaultRubric: {
     Python: 0.25,
