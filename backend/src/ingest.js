@@ -1,6 +1,14 @@
 // PDF -> text -> token-limited chunks -> embeddings, re-embedding only chunks whose text changed.
 import { createHash } from "node:crypto";
-import { PDFParse } from "pdf-parse";
+// import { PDFParse } from "pdf-parse";
+
+import { DOMMatrix, ImageData, Path2D } from "@napi-rs/canvas";
+
+globalThis.DOMMatrix ??= DOMMatrix;
+globalThis.ImageData ??= ImageData;
+globalThis.Path2D ??= Path2D;
+
+const { PDFParse } = await import("pdf-parse");
 import { config } from "./config.js";
 import { countTokens, embed, embeddingSpace } from "./embeddings.js";
 import { getStore } from "./store.js";
