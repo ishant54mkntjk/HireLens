@@ -1,0 +1,25 @@
+{"q": "Which candidate evaluated a RAG pipeline with RAGAS?", "doc_ids": ["resume_priya_sharma"], "must_contain": ["priya"]}
+{"q": "Who built a PDF question-answering chatbot?", "doc_ids": ["resume_priya_sharma"], "must_contain": ["priya"]}
+{"q": "Which candidate optimised SQL queries to reduce API latency?", "doc_ids": ["resume_priya_sharma"], "must_contain": ["priya"]}
+{"q": "Which candidate has built multi-agent systems with LangGraph?", "doc_ids": ["resume_kavya_nair"], "must_contain": ["kavya"]}
+{"q": "Who won a national hackathon?", "doc_ids": ["resume_kavya_nair"], "must_contain": ["kavya"]}
+{"q": "Which candidate interned at a fintech company?", "doc_ids": ["resume_kavya_nair"], "must_contain": ["kavya"]}
+{"q": "Who has MERN stack experience with MongoDB?", "doc_ids": ["resume_arjun_mehta"], "must_contain": ["arjun"]}
+{"q": "Which candidate integrated the OpenAI API into a Node.js Express backend?", "doc_ids": ["resume_arjun_mehta"], "must_contain": ["arjun"]}
+{"q": "Who built a customer churn prediction model?", "doc_ids": ["resume_sneha_reddy"], "must_contain": ["sneha"]}
+{"q": "Which candidate builds dashboards in Tableau?", "doc_ids": ["resume_sneha_reddy"], "must_contain": ["sneha"]}
+{"q": "Who has Spring Boot experience?", "doc_ids": ["resume_rohan_verma"], "must_contain": ["rohan"]}
+{"q": "Which candidate holds an AWS certification?", "doc_ids": ["resume_rohan_verma"], "must_contain": ["rohan"]}
+{"q": "Who works with Next.js and Tailwind CSS?", "doc_ids": ["resume_aditya_singh"], "must_contain": ["aditya"]}
+{"q": "Which candidate improved a Lighthouse performance score?", "doc_ids": ["resume_aditya_singh"], "must_contain": ["aditya"]}
+{"q": "Who fine-tuned BERT models?", "doc_ids": ["resume_meera_iyer"], "must_contain": ["meera"]}
+{"q": "Which candidate published a research paper?", "doc_ids": ["resume_meera_iyer"], "must_contain": ["meera"]}
+{"q": "Who has Kubernetes and Helm experience?", "doc_ids": ["resume_vikram_joshi"], "must_contain": ["vikram"]}
+{"q": "Which candidate writes Terraform modules?", "doc_ids": ["resume_vikram_joshi"], "must_contain": ["vikram"]}
+{"q": "What is the stipend for the AI Engineer intern role?", "doc_ids": ["jd_ai_engineer"], "must_contain": ["25,000"], "kind": null}
+{"q": "Which skills does the Frontend Developer intern job require?", "doc_ids": ["jd_frontend_developer"], "must_contain": ["react"], "kind": null}
+{"q": "Which candidate has worked at NASA?", "doc_ids": [], "kind": null}
+{"q": "Who speaks fluent Japanese?", "doc_ids": [], "kind": null}
+{"q": "Which candidate has a PhD in physics?", "doc_ids": [], "kind": null}
+{"q": "Who has written Solidity smart contracts for blockchain?", "doc_ids": [], "kind": null}
+{"q": "What is the office address of the company hiring the AI Engineer?", "doc_ids": [], "kind": null}

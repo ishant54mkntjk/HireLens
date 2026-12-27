@@ -1,0 +1,188 @@
+{
+  "label": "vector-baseline",
+  "settings": {
+    "k": 5,
+    "min_score": 0.3,
+    "chunk_tokens": 200,
+    "overlap": 40,
+    "mode": "vector",
+    "model": null
+  },
+  "retrieval": {
+    "questions": 20,
+    "hit@1": 0.85,
+    "recall@5": 0.9,
+    "mrr": 0.867,
+    "unanswerable_filtered": 0.8
+  },
+  "per_question": [
+    {
+      "q": "Which candidate evaluated a RAG pipeline with RAGAS?",
+      "retrieved": [
+        "resume_priya_sharma"
+      ]
+    },
+    {
+      "q": "Who built a PDF question-answering chatbot?",
+      "retrieved": [
+        "resume_arjun_mehta",
+        "resume_kavya_nair",
+        "resume_priya_sharma",
+        "resume_rohan_verma"
+      ]
+    },
+    {
+      "q": "Which candidate optimised SQL queries to reduce API latency?",
+      "retrieved": [
+        "resume_priya_sharma",
+        "resume_kavya_nair",
+        "resume_vikram_joshi",
+        "resume_rohan_verma"
+      ]
+    },
+    {
+      "q": "Which candidate has built multi-agent systems with LangGraph?",
+      "retrieved": [
+        "resume_kavya_nair",
+        "resume_meera_iyer"
+      ]
+    },
+    {
+      "q": "Who won a national hackathon?",
+      "retrieved": []
+    },
+    {
+      "q": "Which candidate interned at a fintech company?",
+      "retrieved": [
+        "resume_kavya_nair"
+      ]
+    },
+    {
+      "q": "Who has MERN stack experience with MongoDB?",
+      "retrieved": [
+        "resume_arjun_mehta",
+        "resume_rohan_verma",
+        "resume_vikram_joshi",
+        "resume_priya_sharma"
+      ]
+    },
+    {
+      "q": "Which candidate integrated the OpenAI API into a Node.js Express backend?",
+      "retrieved": [
+        "resume_arjun_mehta",
+        "resume_kavya_nair",
+        "resume_priya_sharma",
+        "resume_aditya_singh",
+        "resume_rohan_verma"
+      ]
+    },
+    {
+      "q": "Who built a customer churn prediction model?",
+      "retrieved": [
+        "resume_sneha_reddy"
+      ]
+    },
+    {
+      "q": "Which candidate builds dashboards in Tableau?",
+      "retrieved": [
+        "resume_sneha_reddy",
+        "resume_aditya_singh",
+        "resume_arjun_mehta",
+        "resume_vikram_joshi"
+      ]
+    },
+    {
+      "q": "Who has Spring Boot experience?",
+      "retrieved": [
+        "resume_rohan_verma"
+      ]
+    },
+    {
+      "q": "Which candidate holds an AWS certification?",
+      "retrieved": [
+        "resume_rohan_verma",
+        "resume_vikram_joshi"
+      ]
+    },
+    {
+      "q": "Who works with Next.js and Tailwind CSS?",
+      "retrieved": [
+        "resume_aditya_singh"
+      ]
+    },
+    {
+      "q": "Which candidate improved a Lighthouse performance score?",
+      "retrieved": [
+        "resume_aditya_singh"
+      ]
+    },
+    {
+      "q": "Who fine-tuned BERT models?",
+      "retrieved": [
+        "resume_meera_iyer"
+      ]
+    },
+    {
+      "q": "Which candidate published a research paper?",
+      "retrieved": []
+    },
+    {
+      "q": "Who has Kubernetes and Helm experience?",
+      "retrieved": [
+        "resume_vikram_joshi",
+        "resume_rohan_verma"
+      ]
+    },
+    {
+      "q": "Which candidate writes Terraform modules?",
+      "retrieved": [
+        "resume_vikram_joshi",
+        "resume_rohan_verma"
+      ]
+    },
+    {
+      "q": "What is the stipend for the AI Engineer intern role?",
+      "retrieved": [
+        "jd_ai_engineer",
+        "jd_frontend_developer",
+        "resume_kavya_nair",
+        "resume_arjun_mehta"
+      ]
+    },
+    {
+      "q": "Which skills does the Frontend Developer intern job require?",
+      "retrieved": [
+        "jd_frontend_developer",
+        "jd_ai_engineer",
+        "resume_arjun_mehta",
+        "resume_rohan_verma",
+        "resume_kavya_nair"
+      ]
+    },
+    {
+      "q": "Which candidate has worked at NASA?",
+      "retrieved": []
+    },
+    {
+      "q": "Who speaks fluent Japanese?",
+      "retrieved": []
+    },
+    {
+      "q": "Which candidate has a PhD in physics?",
+      "retrieved": []
+    },
+    {
+      "q": "Who has written Solidity smart contracts for blockchain?",
+      "retrieved": []
+    },
+    {
+      "q": "What is the office address of the company hiring the AI Engineer?",
+      "retrieved": [
+        "jd_ai_engineer",
+        "resume_kavya_nair",
+        "jd_frontend_developer",
+        "resume_arjun_mehta"
+      ]
+    }
+  ]
+}
