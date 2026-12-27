@@ -1,5 +1,6 @@
 // Small typed wrapper around the HireLens FastAPI backend.
-const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+const API = (import.meta.env.VITE_API_URL ?? "http://localhost:8000")
+  .replace(/\/+$/, "");
 const TIMEOUT_MS = 60_000; // scoring several resumes can take a while
 
 export type Doc = { doc_id: string; kind: "resume" | "jd"; filename: string; chunks: number; updated_at: string };
