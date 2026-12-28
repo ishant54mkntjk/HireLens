@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
 import { api, session, setUnauthorizedHandler, type Answer, type Doc, type Excluded, type Rubric, type Score,
   type Stats, type User } from "./api";
 
@@ -216,7 +219,13 @@ function Ask({ onError }: { onError: (m: string) => void }) {
       </div>
       {res && (
         <div className="card">
-          <p className={res.answered ? "answer" : "answer notfound"}>{res.answer}</p>
+          <div className={res.answered ? "answer markdown-answer" : "answer notfound"}>
+  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+    {res.answer}
+  </ReactMarkdown>
+</div>
+
+
           <div className="meta">{res.latency_ms} ms · {res.tokens} tokens · ${res.cost_usd.toFixed(5)}</div>
           {res.sources.length > 0 && <h3>Sources</h3>}
           {res.sources.map((s, i) => (
