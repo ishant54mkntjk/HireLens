@@ -2,7 +2,7 @@
 
 Every change made after the first working deployment is listed here. Each code change carries a tag
 comment (`[HL-FIX-xx]` or `[HL-SEC-xx]`) in the source, so `git grep "HL-SEC-01"` finds it.
-Tag `v1.0.0` marks the first working deployment (commit 66df85f). To undo a change, use
+Branch `baseline/v1.0.0` marks the first working deployment (commit 66df85f). To undo a change, use
 GitHub's "Revert" button on its pull request, or `git revert <commit>`.
 
 ## Unreleased — PR "Fix Vercel install command and first security fixes"

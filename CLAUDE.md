@@ -1,7 +1,7 @@
 # CLAUDE.md — HireLens
 
 Source of truth: GitHub `ishant54mkntjk/HireLens`, branch `main`.
-Last synchronized: commit `66df85f` (28 Dec 2026), tagged `v1.0.0` (first working deployment). Original generated baseline: `37ad08f`.
+Last synchronized: commit `66df85f` (28 Dec 2026), kept as branch `baseline/v1.0.0` (first working deployment). Original generated baseline: `37ad08f`.
 Every later change is listed in CHANGELOG.md and tagged in code as `[HL-FIX-xx]` / `[HL-SEC-xx]`.
 Before any change: `git pull`, confirm HEAD, read the files you will touch. Never paste code
 from the original generated zip (`hirelens-mern.zip`) over the repository; it predates every fix below.
@@ -99,7 +99,7 @@ cd frontend && npm ci && npm run build  # tsc -b && vite build
 ## Change and rollback rules
 - Work on a branch, open a PR, never push to main. Vercel builds a preview for each PR: check it before merging.
 - Tag each change in code with the next `[HL-FIX-xx]` / `[HL-SEC-xx]` / `[HL-FEAT-xx]` and add a CHANGELOG.md row.
-- Roll back with GitHub's Revert button on the PR (or `git revert`). `v1.0.0` = first working deployment.
+- Roll back with GitHub's Revert button on the PR (or `git revert`). branch `baseline/v1.0.0` = first working deployment.
 
 ## Rules for future changes
 - Inspect latest `main` + HEAD hash first; read every file you will touch; targeted, backward-compatible diffs.
