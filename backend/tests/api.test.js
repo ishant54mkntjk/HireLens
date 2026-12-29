@@ -65,6 +65,23 @@ test("rejects non-PDF uploads, by extension and by content", async () => {
   assert.equal((await auth(request(app).post("/ingest")).attach("file", Buffer.from("not a pdf"), "fake.pdf")).status, 400);
 });
 
+// [HL-SEC-03] A broken PDF gets a safe message, never the raw parser error.
+test("a corrupt PDF returns a safe 422 without internal error details", async () => {
+  const r = await auth(request(app).post("/ingest")).attach("file", Buffer.from("%PDF-1.7 garbage"), "broken.pdf");
+  assert.equal(r.status, 422);
+  assert.equal(r.body.detail, "Could not read this PDF");
+  assert.ok(r.body.request_id);
+});
+
+// [HL-SEC-02] Unknown email and wrong password give the same 401.
+test("login gives the same answer for an unknown email and a wrong password", async () => {
+  const unknown = await request(app).post("/auth/login").send({ email: "nobody@example.com", password: "whatever1" });
+  const wrong = await request(app).post("/auth/login").send({ email: "test@example.com", password: "wrongpass1" });
+  assert.equal(unknown.status, 401);
+  assert.equal(wrong.status, 401);
+  assert.deepEqual(unknown.body, wrong.body);
+});
+
 test("upload a PDF, re-upload is a no-op, delete removes it", async () => {
   const pdf = await fs.readFile(path.join(SAMPLES_DIR, "resume_meera_iyer.pdf"));
   const first = await auth(request(app).post("/ingest")).field("kind", "resume").attach("file", pdf, "New Candidate.pdf");

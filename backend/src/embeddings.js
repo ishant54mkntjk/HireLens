@@ -35,7 +35,8 @@ async function local() {
     try {
       hf = await import("@huggingface/transformers");
     } catch {
-      throw new Error("EMBEDDING_PROVIDER=local needs the optional package @huggingface/transformers (npm install)");
+      // [HL-FIX-01] transformers is now a devDependency, so Vercel (npm ci --omit=dev) never installs the 548 MB model.
+      throw new Error("EMBEDDING_PROVIDER=local needs the dev dependency @huggingface/transformers (run npm install)");
     }
     if (config.localModelPath) {
       hf.env.localModelPath = config.localModelPath;

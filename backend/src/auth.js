@@ -19,10 +19,15 @@ export async function register({ name, email, password }) {
   return { token: signToken(user), user };
 }
 
+// [HL-SEC-02] A valid bcrypt hash of a random value, compared when the email is unknown, so a wrong email
+// takes as long as a wrong password and response timing does not reveal which accounts exist.
+const DUMMY_HASH = bcrypt.hashSync(Math.random().toString(36), config.bcryptRounds);
+
 export async function login({ email, password }) {
   const user = await getStore().findUserByEmail(email.toLowerCase());
   // Same message whether the email or the password is wrong, so attackers can't discover accounts.
-  if (!user || !(await verifyPassword(password, user.passwordHash))) throw new AuthError("Invalid email or password");
+  const ok = await verifyPassword(password, user?.passwordHash ?? DUMMY_HASH); // [HL-SEC-02]
+  if (!user || !ok) throw new AuthError("Invalid email or password");
   const { passwordHash, ...safe } = user;
   return { token: signToken(safe), user: safe };
 }

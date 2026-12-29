@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "npm install --omit=optional",
+  "installCommand": "npm ci --omit=dev",
   "buildCommand": "",
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "functions": {
