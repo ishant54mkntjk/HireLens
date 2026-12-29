@@ -67,6 +67,8 @@ export function validateConfig() {
   if (!["mongo", "memory"].includes(config.store)) problems.push("STORE must be 'mongo' or 'memory'");
   if (config.store === "mongo" && !config.mongoUri) problems.push("MONGODB_URI is required when STORE=mongo");
   if (!config.jwtSecret || config.jwtSecret.length < 32) problems.push("JWT_SECRET must be at least 32 characters");
+  // [HL-SEC-01] On Vercel, never fall back to the public development secret: anyone could forge tokens with it.
+  if (process.env.VERCEL && !process.env.JWT_SECRET) problems.push("On Vercel set JWT_SECRET (the development secret is public)");
   if (config.chunkOverlap >= config.chunkTokens) problems.push("CHUNK_OVERLAP must be smaller than CHUNK_TOKENS");
   if (config.embeddingProvider === "local" && config.chunkTokens > 256) problems.push("CHUNK_TOKENS must be <= 256 (MiniLM's input limit)");
   if (!["api", "local"].includes(config.embeddingProvider)) problems.push("EMBEDDING_PROVIDER must be 'api' or 'local'");

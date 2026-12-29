@@ -105,7 +105,11 @@ export function createApp() {
     try {
       result = await upsertPdf(file.buffer, { ownerId: req.user.id, docId, kind });
     } catch (err) {
-      return res.status(422).json({ detail: `Could not read PDF: ${err.message}` });
+      // [HL-SEC-03] Log the real parser/embedding error server-side; send the client only a safe message
+      // (raw errors can expose library internals, file paths or provider details).
+      console.error(JSON.stringify({ id: req.id, error: err.message, stack: err.stack }));
+      const detail = err.message.startsWith("No extractable text") ? err.message : "Could not read this PDF";
+      return res.status(422).json({ detail, request_id: req.id });
     }
     await getStore().upsertDocument({ ownerId: req.user.id, docId, kind, filename: file.originalname, chunks: result.chunks });
     res.json(result);
